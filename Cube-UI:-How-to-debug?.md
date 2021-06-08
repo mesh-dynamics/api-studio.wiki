@@ -31,7 +31,7 @@ The folder `src/electron` contains NodeJS code for electron ipc process. It can 
 1. Build latest UI
 `npm run build:electron:js:dev`
 2. Add following debug configuration under `.vscode/launch.json` if not present:
-```json
+```js
 {
     // Use IntelliSense to learn about possible attributes.
     // Hover to view descriptions of existing attributes.
