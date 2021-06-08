@@ -31,7 +31,7 @@ The folder `src/electron` contains NodeJS code for electron ipc process. It can 
 1. Build latest UI
 `npm run build:electron:js:dev`
 2. Add following debug configuration under `.vscode/launch.json` if not present:
-`
+```json
 {
     // Use IntelliSense to learn about possible attributes.
     // Hover to view descriptions of existing attributes.
@@ -48,7 +48,7 @@ The folder `src/electron` contains NodeJS code for electron ipc process. It can 
          }
     ]
 }
-`
+````
 3. Put a breakpoint in `src/electron/electron-main.js`
 4. Launch `Debug Main process` from Visual Studio Code > Run or Debug option
 5. It should launch a Devtool UI and you should be able to debug the NodeJS process of electron.
