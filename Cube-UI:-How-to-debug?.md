@@ -55,9 +55,13 @@ The folder `src/electron` contains NodeJS code for electron ipc process. It can 
 
 ## Logs for Devtool
 Devtool logs for APIs, requests and internal processing are at following locations:
-**Mac:** ~/Library/Logs/Mesh Dynamics
-**Windows:** C:\Users\<Username>\AppData\Roaming\Mesh Dynamics\logs
+
+**Mac:** `~/Library/Logs/Mesh Dynamics`
+
+**Windows:** `C:\Users\<Username>\AppData\Roaming\Mesh Dynamics\logs`
 
 **Location for config.json:**
-**Mac:** ~/Library/Application Support/Mesh Dynamics/config.json
-[It may exists at /Users/{​​​​​{​​​​​​​​​​​​user}​​​​​​​​​​​​}​​​​​​​​​​​​/Library/Application Support/Mesh Dynamics/config.json] 
+
+**Mac:** `~/Library/Application Support/Mesh Dynamics/config.json`
+
+[It may exists at `/Users/{​​​​​{​​​​​​​​​​​​user}​​​​​​​​​​​​}​​​​​​​​​​​​/Library/Application Support/Mesh Dynamics/config.json`] 
