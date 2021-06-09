@@ -1,6 +1,6 @@
 # What are Mesh Dynamics Listeners?
 
-Mesh Dynamics Listeners are programs that can be integrated with the application under test to capture the API traffic at each service in Micro-services based application or Monoliths.
+Mesh Dynamics Listeners are programs that can be integrated with the application under test to capture the API traffic at each service in Micro-services based application or in Monoliths.
 
 
 # Types of Listeners
