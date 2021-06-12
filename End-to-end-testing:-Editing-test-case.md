@@ -24,7 +24,7 @@ There are two types of Service collections in System. Both contains list of Serv
 1. A user collection is required to create a test-suit.
 2. Following are different ways using which a request can be added to a User Collection
 
-** Create a fresh request **
+**Create a fresh request**
 * Navigate to API Client page
 * Start a fresh new tab
 * Add a URL. Select a service from dropdown to fetch endpoint
@@ -34,13 +34,13 @@ There are two types of Service collections in System. Both contains list of Serv
 * `Save` the request. It will ask a User Collection to select. Create one if required.
 [Image 5.5.1]
 
-** Edit and Copy an existing request from History or User's collection**
+**Edit and Copy an existing request from History or User's collection**
 * Open a request from History or User Collection tab in API Client page
 * You can edit headers/params/request body/response body/response status code of this request.
 [Image 5.5.2]
 * If request is opened from an existing collection you can `Save As` option under `Save` button and select a User collection. This would copy the request to desired collection
 
-** Copy/edit a request from existing test-suit or other user's collection
+**Copy/edit a request from existing test-suit or other user's collection**
 * Navigate to 'API Catalog' page (1)
 * Select `Test Suit` or `Collections` from `SOURCE` dropdown (2)
 * Select a collection. This should open the Service request list on right side. (3)
