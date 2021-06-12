@@ -50,7 +50,7 @@ Java interceptors are REST framework/library specific and the supported framewor
 
 Java Interceptors are framework specific request/response filter/interceptor implementations that gets added in the request and response filter/interceptor chain to capture the API Traffic and to send it mesh servers.
 
-The framework specific jars can be built from the source available at the location https://github.com/cube-io-corp/meshd-complete/tree/nmani1978-patch-1-1/interceptors/java
+The framework specific jars can be built from the source available at the location https://github.com/cube-io-corp/meshd-complete/blob/main/interceptors/java
 
 The following maven pom files can be used to generated the java interceptor for CXF, Spring boot and JAXRS based frameworks like jersey
 
@@ -62,8 +62,8 @@ In the above pom, spring boot pom builts the resttemplate based rest client inte
 
 Once the jars are available then it can be added as dependency in the target application from where the API Traffic to be captured. Once based on the type of framework and the type of interceptors ie. ingress/egress, minor framework/library specific changes should be done in the application.
 
-## Spring boot
+For more specific details on integrating the java interceptors with the target application, refer the following link
 
-For sprint boot the dependency needs to be added by adding following pom entry
+https://github.com/cube-io-corp/meshd-complete/blob/main/interceptors/java/README.md
 
 ￼￼￼￼￼
