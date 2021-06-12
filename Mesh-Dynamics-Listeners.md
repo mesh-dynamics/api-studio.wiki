@@ -44,3 +44,7 @@ https://github.com/cube-io-corp/meshd-complete/tree/main/interceptors/nginx/open
 
 # Java Interceptors
 
+If both envoy filters and NGINX filters are not a feasible option and the target application from which the API Traffic to be captured is a java based application, then java interceptors can be benefits.
+
+Java interceptors are REST framework/library specific and the supported frameworks are Spring, Jersey and CXF for capturing ingress and traffic and for egress traffic REST Template and okhttp REST client libraries are supported.
+
