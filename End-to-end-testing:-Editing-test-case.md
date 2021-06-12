@@ -40,7 +40,7 @@ There are two types of Service collections in System. Both contains list of Serv
 [Image 5.5.2]
 * If request is opened from an existing collection you can `Save As` option under `Save` button and select a User collection. This would copy the request to desired collection
 
-**Copy/edit a request from existing test-suit or other user's collection**
+    **Copy/edit a request from existing test-suit or other user's collection**
 * Navigate to 'API Catalog' page (1)
 * Select `Test Suit` or `Collections` from `SOURCE` dropdown (2)
 * Select a collection. This should open the Service request list on right side. (3)
