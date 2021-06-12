@@ -48,3 +48,22 @@ If both envoy filters and NGINX filters are not a feasible option and the target
 
 Java interceptors are REST framework/library specific and the supported frameworks are Spring, Jersey and CXF for capturing ingress and traffic and for egress traffic REST Template and okhttp REST client libraries are supported.
 
+Java Interceptors are framework specific request/response filter/interceptor implementations that gets added in the request and response filter/interceptor chain to capture the API Traffic and to send it mesh servers.
+
+The framework specific jars can be built from the source available at the location https://github.com/cube-io-corp/meshd-complete/tree/nmani1978-patch-1-1/interceptors/java
+
+The following maven pom files can be used to generated the java interceptor for CXF, Spring boot and JAXRS based frameworks like jersey
+
+unified_pom_apache_cxf.xml
+unified_pom_jaxrs.xml
+unified_pom_springboot_resttemplate.xml
+
+In the above pom, spring boot pom builts the resttemplate based rest client interceptors as well. For client frameworks, respective client library specific pom files can be used to built the specific interceptors.
+
+Once the jars are available then it can be added as dependency in the target application from where the API Traffic to be captured. Once based on the type of framework and the type of interceptors ie. ingress/egress, minor framework/library specific changes should be done in the application.
+
+## Spring boot
+
+For sprint boot the dependency needs to be added by adding following pom entry
+
+
