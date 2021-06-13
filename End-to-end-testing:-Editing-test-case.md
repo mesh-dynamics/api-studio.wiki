@@ -32,12 +32,13 @@ There are two types of Service collections in System. Both contains list of Serv
 * `Run` the request. 
 * `Set as reference` to copy the response headers, response body, request trace, request params from RHS to LHS.
 * `Save` the request. It will ask a User Collection to select. Create one if required.
-[Image 5.5.1]
+![Create a fresh request](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-1.png)
 
     **(B) Edit and Copy an existing request from History or User's collection**
 * Open a request from History or User Collection tab in API Client page
 * You can edit headers/params/request body/response body/response status code of this request.
-[Image 5.5.2]
+![Edit and copy existing request](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-2.png)
+
 * If request is opened from an existing collection you can `Save As` option under `Save` button and select a User collection. This would copy the request to desired collection
 
     **(C) Copy/edit a request from existing test-suit or other user's collection**
@@ -47,7 +48,8 @@ There are two types of Service collections in System. Both contains list of Serv
 * Select the required request (4)
 * Click `View` (5)
 (Above 1-5 steps in below image)
-[Image here 5.5.3]
+![Copy from test-suit](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-3.png)
+
 * Step 5 should navigate to API Client page and open selected requests in separate tabs.
 * These requests can be edited and saved as mentioned in [Link to above items here] 
 
@@ -57,12 +59,13 @@ Follow below steps above created User Collection to test-suit
 * Select `Collection` from `SOURCE` dropdown (2)
 * Select last created User Collection from dialog box (3)
 * Click `Convert to Test Suite` button (4)
-[Image 5.5.4]
+![Convert User Collection to test-suit](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-4.png)
+
 * This should open a dialog box
 * Edit the name of test-suite if you wish to (5)
 * Click on `Save` button (6)
 * You can validate the same by selecting `Test Suite` in Source and selecting the newly created collection from dialog box for `Select Test Suite`
-[Image 5.5.5]
+![Dialog box](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-5.png)
 
 4. Running the tests using this test suite [Link to test-runner for test suite running wiki]
 
@@ -73,7 +76,8 @@ Follow below steps above created User Collection to test-suit
 * Add a URL to test (1)
 * Update the request method type (POST, GET, PUT etc) (2)
 * Update the status code (3)
-[Image 5.5.6]
+![Create an empty service with a status code](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-6.png)
+
 * Save to user collection
 This request is helpful to test an expected URL to return specific Status code. It could be to test 404 Not found URL data.
 
@@ -89,9 +93,9 @@ This request is helpful to test an expected URL to return specific Status code. 
 * Update the path (8), request params (9), response text (10) and response status code
 * Save the request
 
-[Image 5-5-7]
-[Image 5-5-8]
-[Image 5-5-9]
+![Add a custom mock request](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-7.png)
+![Add a custom mock request](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-8.png)
+![Add a custom mock request](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-5-9.png)
 
 Adding a mocked request is useful in case where we create a request from scratch, this request calls an egress request equivalent to added mocked service, then the custom response will be served to test-run.
 
