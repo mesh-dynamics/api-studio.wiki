@@ -48,3 +48,17 @@ pre-hook and post-hook can be any valid executable command/script in the target 
 ```
 
 the "paths" attribute tells the meshd server about what all API Paths are to be executed as part of regression suite, if "excludePath" is set to true then it works opposite ie. it executes all the APIs except the paths specified in the "paths" attribute
+
+# Variable in the Script
+
+The replay_ci_cd_template.sh is only a template file, it can't be used as it is. There are bunch of variable that needs set with appropriate values as given below
+
+REPLAY_ENDPOINT - This is the endpoint through which the target application to be tested should be reached from the mesh server
+CUBE_ENDPOINT - This is the endpoint where the meshd server is running, running of the test suite will be initiated by calling the meshd API running in this endpoint
+CUSTOMERID - This is the name of the customer id, in meshd server the customer account should have been created with this name
+APP - This is the name of the target application, this should match with the app name in the meshd server
+INSTANCE_ID - This is the name of the test environment, this should match with the instance name configured with the interceptors for capturing traffic
+USER_ID - This is user account id which will shown in the reports as to who ran this test suite run
+AUTH_TOKEN - This is the API token to be used to make calls to meshd server. Refer https://github.com/cube-io-corp/meshd-complete/tree/main/utils/token-generator/APITokenGenerator for more details
+SERVICE - This is name of the gateway service against which the replay should be run. This should match the service name used to capture API Traffic for recording
+SENDGRID_API_KEY - The script uses send grid account to send the email notification. This is the API key to be used to call send grid API
