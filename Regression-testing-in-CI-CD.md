@@ -12,7 +12,12 @@ The script takes care of the following
 > 4. Runs the test suite and do analysis and returns the status code to pass/fail the build
 > 5. Sends the report as email
 
-# Config section
+# Configuration options
+
+The following is a sample configuration json. It is an array of arrays where top level array contains an array where each array element contains a set of json objects representing golden (ie. test suites) that are grouped in such a way that a common pre-hook and post-hook scripts can be executed before and after running the set of test suites respectively.
+
+pre-hook and post-hook can be any valid executable command/script in the target environment that triggers the regression test suite. In this below example, it is just calling "echo" command for brevity
+
 
 ```json
 [
@@ -41,3 +46,5 @@ The script takes care of the following
   ]
 ]
 ```
+
+the "paths" attribute tells the meshd server about what all API Paths are to be executed as part of regression suite, if "excludePath" is set to true then it works opposite ie. it executes all the APIs except the paths specified in the "paths" attribute
