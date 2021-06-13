@@ -10,6 +10,7 @@ Test Results page contains list of all replayed requests (test-runs) till date. 
 ## Test results meta data
 A sample test-result contains below details of executor user, test-suit used for collections of Services, 
 ![Sample test result](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-4-1-sample-test-result.png)
+
 * **User**: The user who executed the result
 * **Test-suit**: Test collection used for service and mock definition or recorded requests
 * **Label**: Label of test-suit. Test suit may have same name but different label to uniquely identify
@@ -28,13 +29,15 @@ Please note, there might be some services listed on left column, for which RED/G
 ## Test report details
 Test report can be viewed on clicking on icon at Test-reports. [marked (1) in above image]
 Test report contains the mismatch count, error counts for each service and summary of test-run as below:
+![Test report page](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-4-2-test-report-page.png)
 
 ## How to find exact difference for errors?
 You can navigate to Diff-View for a test-run on clicking RED/GREEN line. [marked (2) in above image]. The page would filter the results by selected service. 
 
 ### Filters
 There are multiple helpful filters to switch the results:
-[Image for diff-view-filter]
+![Diff view Filters](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-4-4-diff-view-filters.png)
+
 * **Service and Paths:** list of available services and paths from test execution
 * **Matched Requests:** It will show request(service and path combination) that are matched in test-execution and test-suit definition. **Unmatched Requests** will display results other than un-matched requests.
 * **Diff type**: _All_ will show all request as well response data. Choose specific ones in filter.
@@ -46,6 +49,6 @@ There are multiple helpful filters to switch the results:
 The filter fields containing error will be highlighted in RED, to help user quickly navigate to erroneous data.
 You may scroll down the page to view more details of error. Below is an example of error, where value is mismatched.
 
-[Image for error-on-screen]
+![Errors on diff view](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-4-3-error-on-diff-view.png)
 
 
