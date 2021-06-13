@@ -9,7 +9,7 @@ Test Results page contains list of all replayed requests (test-runs) till date. 
 
 ## Test results meta data
 A sample test-result contains below details of executor user, test-suit used for collections of Services, 
-[Image 1 here]
+![Sample test result](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/5-4-1-sample-test-result.png)
 * **User**: The user who executed the result
 * **Test-suit**: Test collection used for service and mock definition or recorded requests
 * **Label**: Label of test-suit. Test suit may have same name but different label to uniquely identify
