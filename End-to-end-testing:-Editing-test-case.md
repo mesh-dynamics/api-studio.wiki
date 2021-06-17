@@ -3,13 +3,17 @@ The API Request/Response pairs are grouped and stored under two types of contain
 1. Collection
 2. Test suite
 
-A Collection is a mutable set where any new Request/Response pairs can be added or existing one can be removed. It is also possible to edit the existing Request/Response pair's content. A collection can be created either manually using API Editor or by converting an existing Test-suite
+A Collection is a mutable set where any new Request/Response pairs can be added or existing one can be removed. It is also possible to edit the existing Request/Response pair's content. A collection can be created either manually using API Editor or by converting an existing Test-suite.
 
-A Test suite is an unmutable set of Request/Response pairs along with the assertion rules. Test suites are generally created by capturing API Traffic through mesh listeners integrated with the target application.
+A Test suite is an unmutable set of Request/Response pairs along with the assertion rules. In End to End testing use cases, Test suites are generally created by capturing API Traffic through mesh listeners integrated with the target application at each service.
 
-Only test suites can be used to run a set of API requests (aka test cases) together to generate a test report. The requests in a collection can also be used to send request individually as one at a time using the API Editor.
+There are cases where the Test suites created through recording the API Traffic might need some manual update or one might need to add addition variant of the Request/Response pairs into the Test Suite or might want to remove some of them. As the Test suites are immutable, this is not possible directly on the Test suite, so to achieve the same, the following steps can be followed
 
-To run a collection as Test suite, the collection can be converted to a Test suite.
+1. Convert Test suite to a collection 
+2. Edit the collection as required
+3. Convert the collection back to Test Suite
+
+
 
 ## How to create Test suite from a collection?
 
