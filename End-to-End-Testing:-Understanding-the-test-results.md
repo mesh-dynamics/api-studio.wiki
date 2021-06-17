@@ -8,14 +8,14 @@ Test Results page contains list of all replayed requests (test-runs) till date. 
 > Any past date can be selected by user
 
 ## Test results meta data
-A sample test-result contains below details of executor user, test-suit used for collections of Services, 
+A sample test-result contains below details of executor user, Test suite used for collections of Services, 
 ![Sample test result](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/7-4-1-sample-test-result.png)
 
 * **User**: The user who executed the result
-* **Test-suit**: Test collection used for service and mock definition or recorded requests
-* **Label**: Label of test-suit. Test suit may have same name but different label to uniquely identify
+* **Test suite**: Test collection used for service and mock definition or recorded requests
+* **Label**: Label of Test suite. Test suite may have same name but different label to uniquely identify
 * **Test-Config**: Configuration settings for a test to run. Contains server/instance details.
-* The RED line shows that Service doesn't match with corresponding definition in Test-suit. It contains some errors due to mismatch.
+* The RED line shows that Service doesn't match with corresponding definition in Test suite. It contains some errors due to mismatch.
 * The GREEN line shows the service has matched with its definition.
 
 Please note, there might be some services listed on left column, for which RED/GREEN line is not displayed. These services are ones not part of definition as well execution.
