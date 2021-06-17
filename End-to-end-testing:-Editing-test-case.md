@@ -1,14 +1,23 @@
-There are two types of Service collections in System. Both contains list of Services and Paths. The list can be browsed under API Catalog page.
-1. User Collection
-2. Test-suits
+The API Request/Response pairs are grouped and stored under two types of containers in meshd, the following are those
+
+1. Collection
+2. Test suite
+
+A Collection is a mutable set where any new Request/Response pairs can be added or existing one can be removed. It is also possible to edit the existing Request/Response pair's content. A collection can be created either manually using API Editor or by converting an existing Test-suite
+
+A Test suite is an unmutable set of Request/Response pairs along with the assertion rules. Test suites are generally created by capturing API Traffic through mesh listeners integrated with the target application.
+
+Only test suites can be used to run a set of API requests (aka test cases) together to generate a test report. The requests in a collection can also be used to send request individually as one at a time using the API Editor.
+
+To run a collection as Test suite, the collection can be converted to a Test suite.
 
 **Below are the special purpose and differences between both types of collections:**
 
 ## User Collection
-* An empty collection can be added from `New Collection` button under API Catalog page.
+* An empty collection can be added from `New Collection` button under API Editor page.
 * User collection can be created by recording a flow from Test-run page. 
 * Any existing API from a collection can be opened, and saved to different collection 
-* User's own collection is visible from API Client page > User Collection Tab
+* User's own collection is visible from API Editor -> Collection Tab
 * Other user's collections can be browsed through API catalog > Filter by `User Collection`. You would be able to view Requests of other's collection, but will be able to edit and save into own collection only.
 * User collection names are unique to logged user. Different users can have same name. Email is assigned as `Label` field for user collection. `Label` and `Name` makes the user collection unique.
 
