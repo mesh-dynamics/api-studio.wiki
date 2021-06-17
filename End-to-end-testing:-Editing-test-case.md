@@ -11,26 +11,9 @@ Only test suites can be used to run a set of API requests (aka test cases) toget
 
 To run a collection as Test suite, the collection can be converted to a Test suite.
 
-**Below are the special purpose and differences between both types of collections:**
+## How to create Test suite from a collection?
 
-## User Collection
-* An empty collection can be added from `New Collection` button under API Editor page.
-* User collection can be created by recording a flow from Test-run page. 
-* Any existing API from a collection can be opened, and saved to different collection 
-* User's own collection is visible from API Editor -> Collection Tab
-* Other user's collections can be browsed through API catalog > Filter by `User Collection`. You would be able to view Requests of other's collection, but will be able to edit and save into own collection only.
-* User collection names are unique to logged user. Different users can have same name. Email is assigned as `Label` field for user collection. `Label` and `Name` makes the user collection unique.
-
-## Test-suits
-* Test can be run only using test-suits.
-* Services under test-suits can't be added/edited directly.
-* A User collection can be converted to test-suits.
-* Test-suits are shared across users in system. Test-suit collection is visible from API Catalog page > Filter by `Test Suits`
-* Test-suits can have same name. `Label` field is automatically assigned, equivalent to timestamp to make it unique in system.
-
-## How to create test suit?
-
-1. A user collection is required to create a test-suit.
+1. A user collection can be used to create a Test suite.
 2. Following are different ways using which a request can be added to a User Collection
 
     **(A) Create a fresh request**
