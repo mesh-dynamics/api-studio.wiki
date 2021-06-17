@@ -66,4 +66,9 @@ For more specific details on integrating the java interceptors with the target a
 
 https://github.com/cube-io-corp/meshd-complete/blob/main/interceptors/java/README.md
 
+For details about configuring and controlling the java interceptor functionality, refer the following documentation
+
+https://github.com/cube-io-corp/meshd-complete/wiki/Java-Agent-Configuration
+
+
 ￼￼￼￼￼
