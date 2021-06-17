@@ -8,7 +8,7 @@ Test Results page contains list of all replayed requests (test-runs) till date. 
 > Any past date can be selected by user
 
 ## Test results meta data
-A sample test-result contains below details of executor user, Test suite used for collections of Services, 
+A sample test-result contains details like who ran the Test suite, Test suite used for collections of Services, 
 ![Sample test result](https://github.com/cube-io-corp/meshd-complete/blob/main/wiki-images/7-4-1-sample-test-result.png)
 
 * **User**: The user who executed the result
