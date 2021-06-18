@@ -84,3 +84,18 @@ In applications where there are 100 of API with dependencies with one another, c
 
 As meshd does not know anything about the application behaviour, the learning results may not be accurate, but it gives ranking for each rule based on the confidence of the learned rule and sorts it. These rules can be reviewed and modified as appropriate and finally the same be can be applied. This is much more faster than manually configuring the rules.
 
+Here is how the learning of the rules can be done. In the below screenshot, select the Test Suite from the first drop down, this is the test suite that will be analysed to learn the rules. And in the second drop down, select the appropriate service ie. The APIs requests from this service will be sent to target application during the test run, this is called gateway service. The APIs of the other services are called internally from gateway directly or through some other services. For learning only the gateway service should be chosen as the Test suite needs to propagate context only for the gateway service.
+
+<screenshot here>
+
+Once the Test Suite and the gateway service are selected, hitting the Learn button will generate a CSV file with all the learned context propagation rules. The 6 basic attributes of the CSV are discussed in the earlier sections and here are the details about the remaining fields
+
+
+|Field | Description |
+|-- | -- |
+|overallScore||
+|refValue(s)||
+|valueCountScore||
+|extractionMethodScore||
+|extractionUniquenessScore||
+|extractionUniquenessScore||
