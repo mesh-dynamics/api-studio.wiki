@@ -23,3 +23,19 @@ In the subsequent request below carries the group id in the API Path
 In Test Suite, if the membership add API call is stored with API Path with group id as 1, it can't be used as it is while executing the Test Suite as the id of the group might be different (example: 2 as above), so it has to dynamically fetched from the response of the group Create API instead of using the static value from the stored API requests in the Test Suite.
 
 So the context of the prior REST API calls response has to be propagated to the subsequent REST API requests wherever appropriate and these are configured using rules called context propagation rules.
+
+
+## Context Propagation rules format
+
+Context propagation rules can be expressed in either json format or in CSV format. The following are the main attributes of the context propagation rules
+
+|Field | Description |
+|-- | -- |
+| **Extraction API Path** | This is the API Path of the API Request whose Response is where the context values should be extracted |
+| **Extraction JSON Path** | This is the JSON Path of the json returned by REST API. The value in this JSON Path is used as the context to be propagated |
+| **Extraction Method** | This is the HTTP method of the Extraction API Path |
+| **Injection API Path** | This is the API Path of the API Request to which the extracted context value should be injected |
+| **Injection JSON Path** | This is the JSON Path representing where in the API Request the extracted context value to be injected |
+| **Injection Method** | This is the HTTP method of the Injection API Path |
+ 
+
