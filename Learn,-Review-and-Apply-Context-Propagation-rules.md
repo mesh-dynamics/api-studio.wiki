@@ -2,11 +2,11 @@
 
 While executing the meshd Test Suite, the REST APIs requests that are part of the Test Suite are called with the static data stored as part of the Request in the Test Suite. In other words, the values of the headers, parameters and body of the Request are picked from the stored Request in the Test Suite and sent as it is by default when the Test Suite is executed.
 
-The above behaviour may not be fine in all use cases. Often there are cases where the values in the Request might need to dynamically supplied and these dynamics values might need to be picked from the Response of the earlier REST API calls made as part of Test Suite execution.
+The above behaviour may not be fine in all use cases. Often there are cases where the values in the Request might need to be supplied dynamically and these dynamic values might need to be picked from the Response of the earlier REST API calls made as part of the Test Suite execution.
 
 Here is an example use case where a user group is created and a user is added as a member to the group
 
-``POST /api/groups - This is an API create group and the response is expected to have the group id something like below``
+``POST /api/groups - This is an API to create user group and the response is expected to have the group id something like below``
 
 ``` 
     {
@@ -16,23 +16,23 @@ Here is an example use case where a user group is created and a user is added as
     }
 ```
 
-In the subsequent request below carries the group id in the API Path 
+The subsequent request below carries the group id in the API Path 
 
 ``POST /api/groups/2/memebers``
 
-In Test Suite, if the membership add API call is stored with API Path with group id as 1, it can't be used as it is while executing the Test Suite as the id of the group might be different (example: 2 as above), so it has to dynamically fetched from the response of the group Create API instead of using the static value from the stored API requests in the Test Suite.
+In Test Suite, if the membership add API call is stored with API Path with group id as 1, it can't be used as it is while executing the Test Suite as the id of the group might be different during the test run (example: 2 as above), so it has to dynamically fetched from the response of the group Create API instead of using the static value from the stored API requests in the Test Suite.
 
-So the context of the prior REST API calls response has to be propagated to the subsequent REST API requests wherever appropriate and these are configured using rules called context propagation rules.
+So the context of the prior REST API call's response has to be propagated to the subsequent REST API request wherever appropriate and these are configured using rules called context propagation rules.
 
 
 # Context Propagation rules format
 
-Context propagation rules can be expressed in either json format or in CSV format. The following are the main attributes of the context propagation rules
+Context propagation rules can be expressed in either json format or in CSV format. The following are the main attributes of a context propagation rule
 
 |Field | Description |
 |-- | -- |
-| **Extraction API Path** | This is the API Path of the API Request whose Response is where the context values should be extracted |
-| **Extraction JSON Path** | This is the JSON Path of the json returned by REST API. The value in this JSON Path is used as the context to be propagated |
+| **Extraction API Path** | This is the API Path of the API Request whose Response is where the context values should be extracted from |
+| **Extraction JSON Path** | This is the JSON Path of the json returned by REST API. The value in this JSON Path is used as the context value to be propagated |
 | **Extraction Method** | This is the HTTP method of the Extraction API Path |
 | **Injection API Path** | This is the API Path of the API Request to which the extracted context value should be injected |
 | **Injection JSON Path** | This is the JSON Path representing where in the API Request the extracted context value to be injected |
