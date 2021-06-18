@@ -63,10 +63,10 @@ The following json format can be used to define the rules. Here the cusotmerId, 
             ],
             "jsonPath": "/hdrs/authorization/0",
             "injectAllPaths": false,
+            "method": "GET",
             "name": "login_token"
         }
-    ],
-    "static": []
+    ]
 }
 ```
 
