@@ -103,4 +103,4 @@ Once the Test Suite and the gateway service are selected, hitting the Learn butt
 
 The generated CSV files should be reviewed based on the application knowledge and remove any invalid rules from the CSV and finally upload the modified CSV files through upload button in the screen to apply the rules.
 
-Once the rules are applied then any subsequent Test Suite (existing Test Suite or New Test Suite) will use these rules to modify the Requests with appropriate values during the Test Run
+Once the rules are applied then any subsequent Test Suite execution (existing Test Suite or New Test Suite) will use these rules to modify the Requests with appropriate values during the Test Run
