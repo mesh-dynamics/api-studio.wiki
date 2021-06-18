@@ -90,12 +90,12 @@ By doing the above, the request body during test run is modified appropriately w
 
 ```
 Here is a complete example of the dynamic injection call 
-curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicInjectionConfig/' \ 
+curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicInjectionConfigFromJson/' \ 
 --header 'Content-Type: application/json' \ 
 --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJNZXNoREFnZW50VXNlckBnb3Byb250by5pbyIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJ0eXBlIjoicGF0IiwiY3VzdG9tZXJfaWQiOjc5NiwiaWF0IjoxNTk0MTk2MzIxLCJleHAiOjE5MDk1NTYzMjF9.jQuntH--B-owUPnNW_rSwwtaXCQtrHRh4wA4xpAaTDw' \ 
 --data-raw '{ 
-    "customerId": "Pronto", 
-    "app": "ProntoApp", 
+    "customerId": "CubeCorp", 
+    "app": "Cube", 
     "version": "ProntoDynamicInject", 
     "extraction": [ 
         { 
@@ -146,7 +146,7 @@ curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicIn
 Here is another example where the injection config is used to form the URL dynamically during the test run 
 
 ```
-curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicInjectionConfig/' \ 
+curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicInjectionConfigFromJson/' \ 
 --header 'Content-Type: application/json' \ 
 --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJNZXNoREFnZW50VXNlckBtZXNoZHluYW1pY3MuaW8iLCJyb2xlcyI6WyJST0xFX1VTRVIiXSwidHlwZSI6InBhdCIsImN1c3RvbWVyX2lkIjoxLCJpYXQiOjE1ODMwNTE3MTUsImV4cCI6MTg5ODQxMTcxNX0.x-rv85kWj--rwTmz49ffirfgrdIh-2j4w7AWpb5uE4g' \ 
 --data-raw '{ 
