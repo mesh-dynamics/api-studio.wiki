@@ -93,9 +93,9 @@ Once the Test Suite and the gateway service are selected, hitting the Learn butt
 
 |Field | Description |
 |-- | -- |
-|overallScore||
-|refValue(s)||
-|valueCountScore||
-|extractionMethodScore||
-|extractionUniquenessScore||
-|extractionUniquenessScore||
+|overallScore|This is the overall score given for this rule, higher the score higher the probability of this rule being valid|
+|refValue(s)|These are the list of values that supports this rule that links the APIs through this Extraction/Injection pair|
+|valueCountScore|This score is calculated based on the number of values supporting this rule |
+|valueQualityScore|This score is calculated based the reference values, for example, string with spaces will have lesser score than alphanumeric values without space |
+|extractionMethodScore|This is calculated bas don the HTTP Method of the extraction API, POST will have higher score |
+|extractionUniquenessScore|This is based on how many unique values supporting this rule|
