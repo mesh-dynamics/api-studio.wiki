@@ -39,23 +39,21 @@ Context propagation rules can be expressed in either json format or in CSV forma
 | **Injection Method** | This is the HTTP method of the Injection API Path |
  
 
-Example JSON format
+## Example JSON format
+
+The following json format can be used to define the rules. Here the cusotmerId, app and version are used to uniquely identify this rule configuration. Extraction and Injection contains the array of of json objects having the attributes as described in the above table. "name" is an additional attribute used to give a variable name to store the extracted context value 
 
 ```
 {
     "version": "DefaultMovieInfo",
     "customerId": "CubeCorp",
     "app": "MovieInfo",
-    "timestamp": 1615566066.646,
     "extraction": [
         {
             "apiPath": "minfo/login",
             "method": "POST",
-            "name": "${Golden.Response: /body/token}_login_token_730",
-            "value": "${TestSet.Response: /body/token}",
-            "reset": true,
-            "valueObject": false,
-            "forEach": null
+            "name": "login_token",
+            "value": "${TestSet.Response: /body/token}"
         }
     ],
     "injection": [
@@ -65,12 +63,15 @@ Example JSON format
             ],
             "jsonPath": "/hdrs/authorization/0",
             "injectAllPaths": false,
-            "name": "${Golden.Request: /hdrs/authorization/0}_login_token_730",
-            "regex": null,
-            "method": "GET",
-            "forEach": null
+            "name": "login_token"
         }
     ],
     "static": []
 }
 ```
+
+Example CSV format
+
+
+|overallScore|refValue(s)|ext_apiPath|ext_jsonPath|ext_method|inj_apiPath|inj_jsonPath|inj_method|valueCountScore|valueQualityScore|extractionMethodScore|extractionUniquenessScore|
+|-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
