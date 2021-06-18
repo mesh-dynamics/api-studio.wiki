@@ -77,3 +77,10 @@ The following table shows an example of CSV format, there are serval fields in t
 |overallScore|refValue(s)|ext_apiPath|ext_jsonPath|ext_method|inj_apiPath|inj_jsonPath|inj_method|valueCountScore|valueQualityScore|extractionMethodScore|extractionUniquenessScore|
 |-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
 |||minfo/login|/body/token|POST|minfo/getMovieList|/hdrs/authorization/0|GET|
+
+# Learning Context Propagation rules
+
+In applications where there are 100 of API with dependencies with one another, capturing the API Traffic and running them as it is as a Test Suite does not work. It requires configuration of context propagation rules. But manually configuring huge number of rules will be time consuming. To solve this problem, meshd API Studio has feature that takes in a Test Suite and analyse the same and learn the context probation rules automatically and gives them as CSV file.
+
+As meshd does not know anything about the application behaviour, the learning results may not be accurate, but it gives ranking for each rule based on the confidence of the learned rule and sorts it. These rules can be reviewed and modified as appropriate and finally the same be can be applied. This is much more faster than manually configuring the rules.
+
