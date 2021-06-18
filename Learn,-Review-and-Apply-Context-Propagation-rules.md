@@ -99,3 +99,8 @@ Once the Test Suite and the gateway service are selected, hitting the Learn butt
 |valueQualityScore|This score is calculated based the reference values, for example, string with spaces will have lesser score than alphanumeric values without space |
 |extractionMethodScore|This is calculated based on the HTTP Method of the extraction API, POST will have higher score |
 |extractionUniquenessScore|This is based on how many unique values supporting this rule|
+
+
+The generated CSV files should be reviewed based on the application knowledge and remove any invalid rules from the CSV and finally upload the modified CSV files through upload button in the screen to apply the rules.
+
+Once the rules are applied then any subsequent Test Suite (existing Test Suite or New Test Suite) will use these rules to modify the Requests with appropriate values during the Test Run
