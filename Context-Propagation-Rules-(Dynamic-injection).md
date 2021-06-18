@@ -210,4 +210,4 @@ curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicIn
 }' 
 ```
 
-You can read more about these rules and how to learn them automatically instead of manually creating the JSON [here](https://github.com/cube-io-corp/meshd-complete/wiki/Learn,-Review-and-Apply-Context-Propagation-rules) 
+You can read more about these rules and how to learn them automatically instead of manually creating the JSON [here](https://github.com/cube-io-corp/meshd-complete/wiki/Learn,-Review-and-Apply-Context-Propagation-rules).
