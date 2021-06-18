@@ -16,17 +16,12 @@ To configure Dynamic Injection, following endpoint should be called
 Note that https://app.meshdynamics.io/ is sample url where the mesh dynamics server is running, Also the below api and example is for saveDynamicInjectionConfigFromJson which takes in a JSON, we also have a /api/rs/saveDynamicInjectionConfigFromCsv to upload the same config as a csv.
 
 POST 'https://app.meshdynamics.io/api/rs/saveDynamicInjectionConfigFromJson/' 
-In the body, following should be configured apart from Extract and Injection setting to identify the customer, app and the Assertions (template) version 
-
-For a primer on Assertions, you can have a look at the [Assertion Wiki Page](https://github.com/cube-io-corp/meshd-complete/wiki/2.5-Assertions)
-
-Also see how to upload the assertion rules and specify the versions [here](https://github.com/cube-io-corp/meshd-complete/wiki/2.5.1-How-To-:-Upload-Assertion-Rules-For-an-App)
-
+In the body, following should be configured apart from Extract and Injection setting to identify the customer, app and the config version 
 
 ```
 "customerId": "CustomerName",
 "app": "AppName", 
-"version": "TemplateVersion"
+"version": "ConfigVersion"
 ```
  
  
@@ -51,17 +46,17 @@ The following are the examples of extraction configuration. The extraction confi
 ]
 ``` 
 
-In the above example, the value of the name attribute is used as variable name and this needs to be configured carefully, in the above case, "${Golden.Response: /body/id}_relationship" will create the variable name where “_relationship” is the static part of the variable name and “{Golden.Response: /body/id}” is the dynamic part. 
-The dynamic part is extracted from the Golden’s Response indicated by “Golden.Response:” and “/body/id” tells, where in the Golden’s response the value should be picked for the dynamic part of the variable name. In this case it picks from body and from the attribute with name “id”. 
-So, when the POST call to path api/v1/relationships is picked from the golden for test run, it will first extract the value of the attribute “id” from the response, from the golden for that specific request and replace the dynamic part of the variable name. If the “id” value in the Golden’s reponse is “xyz” then the variable name will be “xyz_relationship” 
+In the above example, the value of the name attribute is used as variable name and this needs to be configured carefully, in the above case, `"${Golden.Response: /body/id}_relationship"` will create the variable name where `“_relationship”` is the static part of the variable name and `“{Golden.Response: /body/id}”` is the dynamic part. 
+The dynamic part is extracted from the Golden’s Response indicated by `“Golden.Response:”` and `“/body/id”` tells, where in the Golden’s response the value should be picked for the dynamic part of the variable name. In this case it picks from body and from the attribute with name `“id”`. 
+So, when the POST call to path api/v1/relationships is picked from the golden for test run, it will first extract the value of the attribute `“id”` from the response, from the golden for that specific request and replace the dynamic part of the variable name. If the `“id”` value in the Golden’s reponse is `“xyz”` then the variable name will be `“xyz_relationship”` 
 This dynamic variable naming plays a key role in maintaining the interdependency between calls during the test run though multiple such interdependent calls are interleaved. 
-The next important configuration parameter is the “value” attribute. In the following example it is configured as “value": "${TestSet.Response: /body/id}” for the path "api/v1/relationships/". This configuration is used to assign the value for the variable created earlier (ie xyz_relationship). "TestSet.Response “ in the config says that the value has to be taken from the response of the call being made by the test run and “/body/id” indicates that id attribute’s value from the response body of the current test run’s call. So, during the test run if the “id” value is returned as “abc” then the it will result in an assignment like xyz_relationship = abc 
+The next important configuration parameter is the `“value”` attribute. In the following example it is configured as `“value"`: `"${TestSet.Response: /body/id}”` for the path `"api/v1/relationships/"`. This configuration is used to assign the value for the variable created earlier (ie xyz_relationship). `"TestSet.Response “` in the config says that the value has to be taken from the response of the call being made by the test run and `“/body/id”` indicates that id attribute’s value from the response body of the current test run’s call. So, during the test run if the “id” value is returned as “abc” then the it will result in an assignment like xyz_relationship = abc 
  
 Dynamic portion of the variable can be defined using any Golden API’s request/response and can be taken from body, header and path, similarly value can be taken from any API’s request/response from the test run 
  
 ## Injection 
 Injection configuration defines which extracted variable’s value should be injected into which part of the request in the test run.  
-In the following example, the first injection configuration says, whenever there is a POST call to the API path “api/v1/solutions/”, in the request body, look for the attribute “relationship”  (by configuring the value  “/body/relationship"  in the jsonPath) and inject the value from the variable with the name “${Golden.Request: /body/relationship}_relationship”. In the variable name, the dynamic portion “Golden.Request: /body/relationship” indicates that it should pick the current request that is going to be called in the test run which is picked from Golden and get the value of the attribute “relationship” from the request body. 
+In the following example, the first injection configuration says, whenever there is a POST call to the API path `“api/v1/solutions/”`, in the request body, look for the attribute `“relationship”`  (by configuring the value  `“/body/relationship"`  in the jsonPath) and inject the value from the variable with the name “${Golden.Request: /body/relationship}_relationship”. In the variable name, the dynamic portion `“Golden.Request: /body/relationship”` indicates that it should pick the current request that is going to be called in the test run which is picked from Golden and get the value of the attribute `“relationship”` from the request body. 
 By doing the above, the request body during test run is modified appropriately with dynamic value to make the interdependency between calls to work as expected 
 
 ```
@@ -93,6 +88,7 @@ By doing the above, the request body during test run is modified appropriately w
 ] 
 ```
 
+```
 Here is a complete example of the dynamic injection call 
 curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicInjectionConfig/' \ 
 --header 'Content-Type: application/json' \ 
@@ -142,11 +138,14 @@ curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicIn
         } 
     ] 
 }' 
- 
-Dynamic URL example 
+
+```
+
+### Dynamic URL example 
  
 Here is another example where the injection config is used to form the URL dynamically during the test run 
- 
+
+```
 curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicInjectionConfig/' \ 
 --header 'Content-Type: application/json' \ 
 --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJNZXNoREFnZW50VXNlckBtZXNoZHluYW1pY3MuaW8iLCJyb2xlcyI6WyJST0xFX1VTRVIiXSwidHlwZSI6InBhdCIsImN1c3RvbWVyX2lkIjoxLCJpYXQiOjE1ODMwNTE3MTUsImV4cCI6MTg5ODQxMTcxNX0.x-rv85kWj--rwTmz49ffirfgrdIh-2j4w7AWpb5uE4g' \ 
@@ -209,4 +208,4 @@ curl --location --request POST 'https://app.meshdynamics.io/api/rs/saveDynamicIn
         } 
     ] 
 }' 
- 
+```
