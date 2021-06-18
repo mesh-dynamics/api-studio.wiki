@@ -70,8 +70,9 @@ The following json format can be used to define the rules. Here the cusotmerId, 
 }
 ```
 
-Example CSV format
+## Example CSV format
 
+The following table shows an example of CSV format, there are serval fields in this format other than the 6 fields described above. Those extra fields can be ignored, the values of those fields are auto generated during the learning of the rules. Learning of rules are explain in the subsequent section
 
 |overallScore|refValue(s)|ext_apiPath|ext_jsonPath|ext_method|inj_apiPath|inj_jsonPath|inj_method|valueCountScore|valueQualityScore|extractionMethodScore|extractionUniquenessScore|
 |-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
