@@ -98,7 +98,7 @@ Once the Test Suite and the gateway service are selected, hitting the Learn butt
 |valueCountScore|This score is calculated based on the number of values supporting this rule |
 |valueQualityScore|This score is calculated based the reference values, for example, string with spaces will have lesser score than alphanumeric values without space |
 |extractionMethodScore|This is calculated based on the HTTP Method of the extraction API, POST will have higher score |
-|extractionUniquenessScore|This is based on how many unique values supporting this rule|
+|extractionUniquenessScore|This indicates how rare is the reference value used to identify this rule. This score is lower for reference values with a lot of occurrences.|
 
 
 The generated CSV files should be reviewed based on the application knowledge and remove any invalid rules from the CSV and finally upload the modified CSV files through upload button in the screen to apply the rules.
