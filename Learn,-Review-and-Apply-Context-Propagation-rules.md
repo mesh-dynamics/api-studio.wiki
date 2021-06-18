@@ -25,7 +25,7 @@ In Test Suite, if the membership add API call is stored with API Path with group
 So the context of the prior REST API calls response has to be propagated to the subsequent REST API requests wherever appropriate and these are configured using rules called context propagation rules.
 
 
-## Context Propagation rules format
+# Context Propagation rules format
 
 Context propagation rules can be expressed in either json format or in CSV format. The following are the main attributes of the context propagation rules
 
@@ -39,3 +39,38 @@ Context propagation rules can be expressed in either json format or in CSV forma
 | **Injection Method** | This is the HTTP method of the Injection API Path |
  
 
+Example JSON format
+
+```
+{
+    "version": "DefaultMovieInfo",
+    "customerId": "CubeCorp",
+    "app": "MovieInfo",
+    "timestamp": 1615566066.646,
+    "extraction": [
+        {
+            "apiPath": "minfo/login",
+            "method": "POST",
+            "name": "${Golden.Response: /body/token}_login_token_730",
+            "value": "${TestSet.Response: /body/token}",
+            "reset": true,
+            "valueObject": false,
+            "forEach": null
+        }
+    ],
+    "injection": [
+        {
+            "apiPaths": [
+                "minfo/getMovieList"
+            ],
+            "jsonPath": "/hdrs/authorization/0",
+            "injectAllPaths": false,
+            "name": "${Golden.Request: /hdrs/authorization/0}_login_token_730",
+            "regex": null,
+            "method": "GET",
+            "forEach": null
+        }
+    ],
+    "static": []
+}
+```
