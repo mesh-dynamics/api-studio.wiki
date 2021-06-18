@@ -75,3 +75,4 @@ Example CSV format
 
 |overallScore|refValue(s)|ext_apiPath|ext_jsonPath|ext_method|inj_apiPath|inj_jsonPath|inj_method|valueCountScore|valueQualityScore|extractionMethodScore|extractionUniquenessScore|
 |-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
+|||minfo/login|/body/token|POST|minfo/getMovieList|/hdrs/authorization/0|GET|
