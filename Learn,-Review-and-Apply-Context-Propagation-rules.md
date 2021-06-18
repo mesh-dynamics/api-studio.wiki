@@ -6,13 +6,20 @@ The above behaviour may not be fine in all use cases. Often there are cases wher
 
 Here is an example use case where a user group is created and a user is added as a member to the group
 
-POST /api/groups - This is an API create group and the response is expected to have the group id something like below
+``POST /api/groups - This is an API create group and the response is expected to have the group id something like below``
 
-''' {
-   id : 1,
-   ...
-   ...
-}'''
+``` 
+    {
+      id : 2,
+      ...
+      ...
+    }
+```
 
+In the subsequent request below carries the group id in the API Path 
 
-POST /api/groups/<groupId>/memebers
+``POST /api/groups/2/memebers``
+
+In Test Suite, if the membership add API call is stored with API Path with group id as 1, it can't be used as it is while executing the Test Suite as the id of the group might be different (example: 2 as above), so it has to dynamically fetched from the response of the group Create API instead of using the static value from the stored API requests in the Test Suite.
+
+So the context of the prior REST API calls response has to be propagated to the subsequent REST API requests wherever appropriate and these are configured using rules called context propagation rules.
