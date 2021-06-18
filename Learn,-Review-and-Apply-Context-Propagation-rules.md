@@ -41,7 +41,7 @@ Context propagation rules can be expressed in either json format or in CSV forma
 
 ## Example JSON format
 
-The following json format can be used to define the rules. Here the cusotmerId, app and version are used to uniquely identify this rule configuration. Extraction and Injection contains the array of of json objects having the attributes as described in the above table. "name" is an additional attribute used to give a variable name to store the extracted context value 
+The following json format can be used to define the rules. Here the cusotmerId, app and version are used to uniquely identify this rule configuration. Extraction and Injection contains the array of json objects having the attributes as described in the above table. "name" is an additional attribute used to give a variable name to store the extracted context value 
 
 ```
 {
